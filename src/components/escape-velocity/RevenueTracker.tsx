@@ -1,122 +1,78 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import * as echarts from 'echarts';
-
-const revenueData = [
-    { month: 'Day 0', revenue: 0 },
-    { month: 'August', revenue: 22.21 },
-    { month: 'September', revenue: null },
-    { month: 'October', revenue: null },
-    { month: 'November', revenue: null },
-    { month: 'December', revenue: null }
-
-];
+import { useEffect, useRef } from 'react';
+import { escapeVelocityMetrics } from '@/data/escape-velocity';
 
 const RevenueTracker: React.FC = () => {
     const chartRef = useRef<HTMLDivElement>(null);
+    const showChart =
+        escapeVelocityMetrics.totalRevenue !== null ||
+        escapeVelocityMetrics.revenueMonthly !== null;
 
     useEffect(() => {
-        if (!chartRef.current) return;
+        if (!showChart || !chartRef.current) return;
         const chart = echarts.init(chartRef.current);
-
-        const months = revenueData.map(data => data.month);
-        const revenues = revenueData.map(data => data.revenue); 
-        console.log([months[months.length - 1], revenues[revenues.length - 1]])
 
         const option = {
             grid: {
                 left: '15%',
                 right: '15%',
                 top: '20%',
-                bottom:'20%' // Reduce bottom margin to minimize space below x-axis
+                bottom: '20%',
             },
             title: {
                 text: 'Revenue Tracker',
-                textStyle: {
-                    color: '#fff',
-                },
+                textStyle: { color: '#fff' },
             },
             tooltip: {
-                textStyle: {
-                    color: '#fff',
-                },
+                textStyle: { color: '#fff' },
                 backgroundColor: 'rgba(30,30,30,0.95)',
             },
             xAxis: {
                 type: 'category',
-                data: months,
-                axisLabel: {
-                    color: '#fff',
-                },
-                axisLine: {
-                    lineStyle: {
-                        color: '#fff',
-                    },
-                },
+                data: [''],
+                axisLabel: { color: '#fff' },
+                axisLine: { lineStyle: { color: '#fff' } },
             },
             yAxis: {
                 type: 'value',
-                max: 50,
-                splitLine: {
-                    show: false
-                },
-                axisLabel: {
-                    color: '#fff',
-                },
-                axisLine: {
-                    lineStyle: {
-                        color: '#fff',
-                    },
-                },
+                splitLine: { show: false },
+                axisLabel: { color: '#fff' },
+                axisLine: { lineStyle: { color: '#fff' } },
             },
             series: [
                 {
                     name: 'Revenue',
                     type: 'line',
-                    data: revenues,
-                    symbol: 'circle',
-                    symbolSize: 12,
-                    lineStyle: {
-                        width: 4,
-                        color: '#5470C6'
-                    },
-                    // itemStyle: {
-                    //     color: function(params) {
-                    //         // Rocket emoji at the last point
-                    //         if (params.dataIndex === revenues.length - 1) {
-                    //             return '#FF9800';
-                    //         }
-                    //         return '#5470C6';
-                    //     }
-                    // },
-                    markPoint: {
-                        symbol: 'image://https://em-content.zobj.net/source/apple/419/rocket_1f680.png',
-                        symbolSize: 40,
-                        data: [
-                            {
-                                coord: [months[1], revenues[1]],
-                                value: revenues[1],
-                                label: {
-                                    show: false
-                                }
-                            }
-                        ]
-                    }
+                    data: [escapeVelocityMetrics.totalRevenue ?? 0],
+                    lineStyle: { width: 4, color: '#5470C6' },
                 },
             ],
         };
 
         chart.setOption(option);
-
         const handleResize = () => chart.resize();
         window.addEventListener('resize', handleResize);
-
         return () => {
             chart.dispose();
             window.removeEventListener('resize', handleResize);
         };
-    }, []);
+    }, [showChart]);
+
+    if (!showChart) {
+        return (
+            <div className="flex flex-col items-center justify-center min-h-[200px] md:min-h-[280px] px-6 py-10 text-center">
+                <p className="text-xl font-semibold text-gray-200 mb-2">Revenue tracker</p>
+                <p className="text-gray-400">Numbers coming soon</p>
+                <p className="text-gray-500 text-sm mt-2 max-w-md">
+                    Robin will publish charts here after updating{' '}
+                    <code className="text-gray-400">src/data/escape-velocity.ts</code>.
+                </p>
+            </div>
+        );
+    }
 
     return (
         <div

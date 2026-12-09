@@ -9,7 +9,7 @@ const Footer = () => {
         <div className=" flex lg:items-start md:flex-row md:flex-nowrap flex-wrap flex-col">
           <div className="w-64 md:mr-6 flex-shrink-0 md:mx-0 mx-auto text-center md:text-left">
             <Link
-              href="/#"
+              href="/"
               aria-current="page"
               className="flex gap-2 justify-center md:justify-start items-center"
             >
@@ -40,7 +40,7 @@ const Footer = () => {
               </div>
 
               <div className="flex flex-col justify-center items-center md:items-start gap-2 mb-10 text-sm">
-                <Link href="/" target="_blank" className="link link-hover">
+                <Link href="/" className="link link-hover">
                   Home
                 </Link>
                 <Link href="/blog" className="link link-hover">
@@ -64,7 +64,7 @@ const Footer = () => {
                 <Link href="https://contraptions.ai" className="link link-hover">
                   Contraptions AI
                 </Link>
-                <Link href="https://adprophet.xyz" className="link link-hover">
+                <Link href="https://adprophet.io" className="link link-hover">
                   AdProphet
                 </Link>
               </div>

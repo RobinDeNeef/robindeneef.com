@@ -37,7 +37,7 @@ const BentoGrid = ({ posts }) => {
         <BlockWithIcon
           title={"SobrinoStudios"}
           icon={"💼"}
-          tagLine={"Data and AI Consultancy"}
+          tagLine={"Sobrino Studios"}
           callToAction="Let's work together!"
           url="https://sobrinostudios.com"
         />
@@ -70,6 +70,7 @@ const SocialBlock = () => {
       className="col-span-3 md:col-span-6 bg-zinc-800 md:col-span-3">
       <a
         href="https://github.com/RobinDeNeef"
+        aria-label="GitHub profile"
         className="grid h-full place-content-center text-3xl text-white"
       >
         <SiGithub />
@@ -80,6 +81,7 @@ const SocialBlock = () => {
       className="col-span-3 md:col-span-6 bg-blue-500 md:col-span-3">
       <a
         href="https://x.com/RobinDeNeef"
+        aria-label="X (Twitter) profile"
         className="grid h-full place-content-center text-3xl text-white"
       >
         <SiX />
@@ -91,6 +93,7 @@ const SocialBlock = () => {
       className="col-span-3 md:col-span-6 bg-blue-800 md:col-span-3">
       <a
         href="https://www.linkedin.com/in/robindeneef/"
+        aria-label="LinkedIn profile"
         className="grid h-full place-content-center text-3xl text-white"
       >
         <SiLinkedin />
@@ -101,6 +104,7 @@ const SocialBlock = () => {
       className="col-span-3 md:col-span-6 bg-orange-200 md:col-span-3">
       <a
         href="https://robindeneef.substack.com/"
+        aria-label="Substack newsletter"
         className="grid h-full place-content-center text-3xl text-black drop-shadow-md text-center"
       >
         👋

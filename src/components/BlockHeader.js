@@ -2,6 +2,7 @@
 import Block from "./Block";
 import { motion } from 'motion/react';
 import { useState } from "react";
+import { HOME_TAGLINE } from "@/lib/constants";
 
 const BlockHeader = ({ className, children, ...rest }) => {
   const [egg, setEgg] = useState(0);
@@ -46,7 +47,7 @@ const BlockHeader = ({ className, children, ...rest }) => {
             className="text-zinc-800 text-xl drop-shadow-none"
             variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
           > 
-            Data/AI Consultant
+            {HOME_TAGLINE}
           </motion.span>
         </motion.h1>
       </motion.div>
