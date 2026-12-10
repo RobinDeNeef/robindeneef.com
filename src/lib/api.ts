@@ -5,6 +5,14 @@ import { join } from "path";
 
 const postsDirectory = join(process.cwd(), "_posts");
 
+export function showDraftPosts(): boolean {
+  return process.env.SHOW_DRAFTS === "1";
+}
+
+function includePostInBuild(draft: boolean | undefined): boolean {
+  return showDraftPosts() || draft !== true;
+}
+
 export function getPostSlugs() {
   return fs.readdirSync(postsDirectory);
 }
@@ -22,6 +30,7 @@ export function getAllPosts(): Post[] {
   const slugs = getPostSlugs();
   const posts = slugs
     .map((slug) => getPostBySlug(slug))
+    .filter((post) => includePostInBuild(post.draft))
     // sort posts by date in descending order
     .sort((post1, post2) => (post1.date > post2.date ? -1 : 1));
   return posts;

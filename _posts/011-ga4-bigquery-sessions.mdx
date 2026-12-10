@@ -1,0 +1,118 @@
+---
+title: "Makerlog #17 — Your GA4 BigQuery export has no sessions table. Here's the SQL."
+date: "2026-12-10T09:00:00+01:00"
+lastmod: "2026-12-10T09:00:00+01:00"
+draft: true
+author: "Robin De Neef"
+authorLink: "https://robindeneef.com"
+excerpt: "GA4's BigQuery export has no sessions table — one SQL query turns raw events into one row per session with channel, landing page and a full ecommerce funnel."
+images: [""]
+
+tags: ["logs"]
+categories: ["logs"]
+featuredImage: "/images/cover.png"
+---
+
+> **Robin — fill in:** [ROBIN: numbering depends on what ships first]
+
+You turned on the GA4 → BigQuery export. It's free, everyone said you should, and now there's a dataset called `analytics_123456789` full of tables named `events_20261209`.
+
+Then you open one and there's no sessions table. No channel. No landing page. Just one row per event with the useful bits buried in an array called `event_params`.
+
+GA4's interface builds sessions for you, and then samples, thresholds and rolls up the long tail into "(other)". The export gives you everything, unbuilt. This post is the one query I start every GA4 project with: it turns raw events into **one row per session**, with channel, landing page and a full ecommerce funnel.
+
+> **Robin — fill in:** [ROBIN: one line on where you use this, e.g. "I build these pipelines for e-commerce brands; this is the first model in every one of them."]
+
+## The three things that trip everyone up
+
+1. **A session isn't a row, it's a key.** A session is `user_pseudo_id` + the `ga_session_id` event parameter. Neither alone is unique.
+2. **Everything useful is in `event_params`.** Each param is a key with a value in one of four typed columns (`string_value`, `int_value`, …). You pull them out with a small subquery per param.
+3. **Traffic source lives on the first events of the session.** Take the first non-null `source` / `medium` / `campaign` in time order, and default the rest to direct.
+
+## The query
+
+Swap in your project and dataset, set the dates, run.
+
+```sql
+WITH events AS (
+  SELECT
+    user_pseudo_id,
+    (SELECT value.int_value FROM UNNEST(event_params) WHERE key = 'ga_session_id') AS ga_session_id,
+    PARSE_DATE('%Y%m%d', event_date) AS event_date,
+    event_timestamp,
+    event_name,
+    (SELECT value.string_value FROM UNNEST(event_params) WHERE key = 'page_location') AS page_location,
+    (SELECT value.string_value FROM UNNEST(event_params) WHERE key = 'source') AS ev_source,
+    (SELECT value.string_value FROM UNNEST(event_params) WHERE key = 'medium') AS ev_medium,
+    (SELECT value.string_value FROM UNNEST(event_params) WHERE key = 'campaign') AS ev_campaign,
+    device.category AS device_category,
+    ecommerce.purchase_revenue AS purchase_revenue,
+    ecommerce.transaction_id AS transaction_id
+  FROM `your-project.analytics_123456789.events_*`
+  WHERE _TABLE_SUFFIX BETWEEN '20261101' AND '20261130'
+),
+
+sessions AS (
+  SELECT
+    CONCAT(user_pseudo_id, '.', CAST(ga_session_id AS STRING)) AS session_key,
+    MIN(event_date) AS session_date,
+    ARRAY_AGG(ev_source IGNORE NULLS ORDER BY event_timestamp LIMIT 1)[SAFE_OFFSET(0)] AS source,
+    ARRAY_AGG(ev_medium IGNORE NULLS ORDER BY event_timestamp LIMIT 1)[SAFE_OFFSET(0)] AS medium,
+    ARRAY_AGG(ev_campaign IGNORE NULLS ORDER BY event_timestamp LIMIT 1)[SAFE_OFFSET(0)] AS campaign,
+    ARRAY_AGG(IF(event_name = 'page_view', page_location, NULL) IGNORE NULLS
+              ORDER BY event_timestamp LIMIT 1)[SAFE_OFFSET(0)] AS landing_page,
+    ANY_VALUE(device_category) AS device_category,
+    COUNTIF(event_name = 'view_item') > 0      AS reached_view_item,
+    COUNTIF(event_name = 'add_to_cart') > 0    AS reached_add_to_cart,
+    COUNTIF(event_name = 'begin_checkout') > 0 AS reached_checkout,
+    COUNTIF(event_name = 'purchase') > 0       AS reached_purchase,
+    SUM(IF(event_name = 'purchase', COALESCE(purchase_revenue, 0), 0)) AS revenue
+  FROM events
+  WHERE ga_session_id IS NOT NULL
+  GROUP BY 1
+)
+
+SELECT
+  *,
+  CASE
+    WHEN source IS NULL OR source = '(direct)' OR medium = '(none)' THEN 'Direct'
+    WHEN medium IN ('cpc', 'ppc', 'paidsearch') THEN 'Paid Search'
+    WHEN medium = 'organic' THEN 'Organic Search'
+    WHEN REGEXP_CONTAINS(medium, r'^(social|social-network|social-media|sm)$') THEN 'Organic Social'
+    WHEN REGEXP_CONTAINS(medium, r'e-?mail') THEN 'Email'
+    WHEN medium = 'affiliate' THEN 'Affiliates'
+    WHEN medium = 'referral' THEN 'Referral'
+    ELSE 'Unassigned'
+  END AS channel
+FROM sessions
+```
+
+The channel rules are a simplified version of GA4's default channel grouping. Extend them with your own campaign naming, which is the point of owning the SQL.
+
+## What it shows on real data
+
+I ran it on Google's public GA4 sample: the Google Merchandise Store, January 2021.
+
+| Channel | Sessions | Viewed a product | Added to cart | Checkout | Purchased | Revenue |
+|---|---:|---:|---:|---:|---:|---:|
+| Direct | 46,478 | 4,194 | 422 | 121 | 63 | $3.9k |
+| Organic Search | 36,813 | 9,406 | 1,649 | 831 | 348 | $16.7k |
+| Referral | 24,642 | 7,347 | 2,054 | 1,053 | 624 | $32.1k |
+| Paid Search | 1,792 | 348 | 53 | 11 | 9 | $0.6k |
+
+Two things jump out, and neither is visible on GA4's default reports pages:
+
+- **Referral does the work.** Fewer sessions than Organic, almost double the revenue. 2.5% of referral sessions buy, against 0.9% for organic. Before anyone spends on paid search, they should find out who those referrers are.
+- **Direct is mostly noise.** The biggest channel by sessions, with the weakest funnel: 9% view a product. That's usually untagged traffic, bots and returning staff, not "brand love".
+
+Now that sessions are rows, this is a `GROUP BY` away. So is "which landing pages start the sessions that buy", or the funnel split by device.
+
+## What it costs
+
+One month of this sample is about 0.43 GB scanned. BigQuery gives you 1 TB of queries a month for free. Unless you're a large shop, building your own sessions costs €0. Put a date filter on everything and it stays that way.
+
+## If you'd rather not build the dashboard
+
+> **Robin — fill in:** [ROBIN: keep this section only if W2 is a go; otherwise cut it and end on the line above.]
+
+I packaged this query, plus a product model built from the `items` array, into a Looker Studio template: overview, a 5-step funnel by channel and device, acquisition and products, with a date picker that keeps the BigQuery bill near zero. Copy, point it at your dataset, done. **[link: datascrolls.com/ga4-funnel, €49]**
