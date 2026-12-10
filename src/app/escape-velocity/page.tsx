@@ -116,13 +116,14 @@ function App() {
 
         <section className="container mx-auto px-4 sm:px-6 py-4">
           <div className="mx-auto w-64">
-            <a
-              href="https://robindeneef.substack.com"
-              className="flex items-center gap-2 bg-[#294637] text-white hover:bg-[#25382e] px-6 py-2 sm:py-4 rounded-lg transition-colors text-lg w-full justify-center"
-            >
-              <LuMail className="w-6 h-6" />
-              Follow Along
-            </a>
+              <a
+                href="https://robindeneef.substack.com"
+                className="flex items-center gap-2 bg-[#294637] text-white hover:bg-[#25382e] px-6 py-2 sm:py-4 rounded-lg transition-colors text-lg w-full justify-center"
+                aria-label="Follow along on Substack"
+              >
+                <LuMail className="w-6 h-6" aria-hidden />
+                Follow Along
+              </a>
           </div>
         </section>
 
@@ -248,29 +249,33 @@ function App() {
               <a
                 href="https://robindeneef.substack.com"
                 className="flex items-center gap-2 bg-[#294637] text-white hover:bg-[#25382e] px-4 sm:px-6 py-2 sm:py-3 rounded-lg transition-colors text-sm sm:text-base"
+                aria-label="Newsletter on Substack"
               >
-                <LuMail className="w-5 h-5" />
+                <LuMail className="w-5 h-5" aria-hidden />
                 Newsletter
               </a>
               <a
                 href="https://twitter.com/robindeneef"
                 className="flex items-center gap-2 bg-[#294637] text-white hover:bg-[#25382e] px-4 sm:px-6 py-2 sm:py-3 rounded-lg transition-colors text-sm sm:text-base"
+                aria-label="Follow on X"
               >
-                <SiX className="w-5 h-5" />
+                <SiX className="w-5 h-5" aria-hidden />
                 Follow on X
               </a>
               <a
                 href="https://www.linkedin.com/in/robindeneef"
                 className="flex items-center gap-2 bg-[#294637] text-white hover:bg-[#25382e] px-4 sm:px-6 py-2 sm:py-3 rounded-lg transition-colors text-sm sm:text-base"
+                aria-label="LinkedIn profile"
               >
-                <LuLinkedin className="w-5 h-5" />
+                <LuLinkedin className="w-5 h-5" aria-hidden />
                 LinkedIn
               </a>
               <a
                 href="https://twitch.tv/HiNeph"
                 className="flex items-center gap-2 bg-[#294637] text-white hover:bg-[#25382e] px-4 sm:px-6 py-2 sm:py-3 rounded-lg transition-colors text-sm sm:text-base"
+                aria-label="Twitch stream"
               >
-                <LuTwitch className="w-5 h-5" />
+                <LuTwitch className="w-5 h-5" aria-hidden />
                 Check a Stream
               </a>
             </div>
