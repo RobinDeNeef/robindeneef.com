@@ -1,25 +1,67 @@
-import Navigation from "@/components/Navigation";
-import BentoGrid from "@/components/BentoGrid";
-import { getAllPosts } from "@/lib/api";
-import Footer from "@/components/Footer";
-import SubstackSubscribe from "@/components/SubstackSubscribe";
+import Image from "next/image";
+import Portrait from "./_components/portrait";
+import LetterSubscribe from "@/components/LetterSubscribe";
+import { pageMetadata } from "@/lib/metadata-helpers";
+import { SITENAME } from "@/lib/constants";
+
+export const metadata = pageMetadata({
+  title: `${SITENAME} — entrepreneur in Ghent`,
+  path: "/",
+});
 
 export default function Home() {
-  const posts = getAllPosts().slice(0, 3);
-
   return (
-    <div>
-      <Navigation />
-
-      <main className="">
-        <BentoGrid posts={posts}/>
-        <section className="mx-auto max-w-screen-lg px-4 pb-12 flex flex-col items-center">
-          <h2 className="text-xl font-semibold text-zinc-100 mb-4">Newsletter</h2>
-          <SubstackSubscribe />
+    <>
+      <section className="intro">
+        <div>
+          <h1>Hi, I’m Robin.</h1>
+          <p>
+            I’m an entrepreneur in Ghent. At AdProphet, I help brands figure out which ads are worth
+            making next.
+          </p>
+          <p>
+            I also build small businesses. The question I keep coming back to is what would still
+            earn if I took a week off. That’s what I write about here.
+          </p>
+          <LetterSubscribe className="intro-subscribe" />
+        </div>
+        <div className="portrait">
+          <Portrait />
+        </div>
+      </section>
+      <div className="lower">
+        <section id="writing">
+          <h2>From the archive</h2>
+          <a className="story" href="/blog/003-build-a-lamp/">
+            <Image
+              className="story-thumb"
+              src="/images/makerlog/003-build-a-lamp.jpeg"
+              alt="SleepyLight lamp build"
+              width={80}
+              height={80}
+            />
+            <div>
+              <small>Makerlog · January 2022</small>
+              <h3>Building SleepyLight</h3>
+            </div>
+          </a>
+          <a className="story" href="/blog/002-side-project-cemetery/">
+            <div>
+              <small>Makerlog</small>
+              <h3>The side-project cemetery</h3>
+            </div>
+          </a>
+          <a href="/blog/">Browse all writing →</a>
         </section>
-      </main>
-      <Footer />
-    </div>
+        <section id="work" className="work">
+          <h2>AdProphet</h2>
+          <p>
+            If you run ads for a consumer brand, this is where I do my client work. I look at what
+            people bought after clicking an ad and help your team decide what to test next.
+          </p>
+          <a href="https://adprophet.xyz">Visit AdProphet ↗</a>
+        </section>
+      </div>
+    </>
   );
 }
-

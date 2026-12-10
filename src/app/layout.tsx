@@ -1,21 +1,29 @@
-import { SITENAME, SITE_DESCRIPTION, SITE_URL, HOME_OG_IMAGE_URL } from "@/lib/constants";
+import { SITENAME, SITE_DESCRIPTION, SITE_URL } from "@/lib/constants";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import cn from "classnames";
-import PlausibleProvider from 'next-plausible'
-
-// import { ThemeSwitcher } from "./_components/theme-switcher";
+import PlausibleProvider from "next-plausible";
+import SiteFooter from "./_components/site-footer";
 
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+import "./letter.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: SITENAME,
+  title: {
+    default: SITENAME,
+    template: `%s`,
+  },
   description: SITE_DESCRIPTION,
   openGraph: {
-    images: [HOME_OG_IMAGE_URL],
+    type: "website",
+    siteName: SITENAME,
+    locale: "en_GB",
+    images: [{ url: "/opengraph-image" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@robindeneef",
+    creator: "@robindeneef",
   },
 };
 
@@ -59,13 +67,20 @@ export default function RootLayout({
           content="/favicon/browserconfig.xml"
         />
         <meta name="theme-color" content="#000" />
-        <link rel="alternate" type="application/rss+xml" href="/feed.xml" />
+        <link rel="alternate" type="application/rss+xml" title="Robin De Neef — Writing" href="/rss.xml" />
       </head>
-      <body
-        className={cn(inter.className, "dark:bg-slate-900 dark:text-slate-400")}
-      >
+      <body>
         {/* <ThemeSwitcher /> */}
-        <div className="min-h-screen">{children}</div>
+        <main>
+          <nav aria-label="Primary">
+            <a href="/">Robin De Neef</a>
+            <a href="/blog/">Writing</a>
+            <a href="/escape-velocity/">Escape Velocity</a>
+            <a href="/#work">Work with me</a>
+          </nav>
+          {children}
+          <SiteFooter />
+        </main>
       </body>
     </html>
     </PlausibleProvider>

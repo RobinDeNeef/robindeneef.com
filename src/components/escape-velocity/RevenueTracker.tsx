@@ -64,11 +64,11 @@ const RevenueTracker: React.FC = () => {
     if (!showChart) {
         return (
             <div className="flex flex-col items-center justify-center min-h-[200px] md:min-h-[280px] px-6 py-10 text-center">
-                <p className="text-xl font-semibold text-gray-200 mb-2">Revenue tracker</p>
-                <p className="text-gray-400">Numbers coming soon</p>
-                <p className="text-gray-500 text-sm mt-2 max-w-md">
+                <p className="text-xl font-semibold text-[#46584b] mb-2">Revenue tracker</p>
+                <p className="text-[#46584b]">Numbers coming soon</p>
+                <p className="text-[#46584b] text-sm mt-2 max-w-md">
                     Robin will publish charts here after updating{' '}
-                    <code className="text-gray-400">src/data/escape-velocity.ts</code>.
+                    <code className="text-[#46584b]">src/data/escape-velocity.ts</code>.
                 </p>
             </div>
         );

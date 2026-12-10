@@ -2,13 +2,9 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllPosts, getPostBySlug } from "@/lib/api";
 import { SITENAME } from "@/lib/constants";
+import { pageMetadata, postOpenGraphImagePath } from "@/lib/metadata-helpers";
 import markdownToHtml from "@/lib/markdownToHtml";
-import Container from "@/app/_components/container";
-import { PostBody } from "@/app/_components/post-body";
-import { PostHeader } from "@/app/_components/post-header";
-import Navigation from '@/components/Navigation';
-import Footer from "@/components/Footer";
-import SubstackSubscribe from "@/components/SubstackSubscribe";
+import LetterSubscribe from "@/components/LetterSubscribe";
 
 export default async function Post(props: Params) {
   const params = await props.params;
@@ -21,20 +17,15 @@ export default async function Post(props: Params) {
   const content = await markdownToHtml(post.content || "");
 
   return (
-    <main>
-      <Navigation />
-      <Container>
-        <article className="mx-auto prose lg:prose-lg max-w-4xl md:py-8 px-4 mb-32">
-          <h1 className="text-4xl font-bold mb-4">{post.title}</h1>
-          <PostBody content={content} />
-          <section className="not-prose mt-16 pt-8 border-t border-slate-700 flex flex-col items-center">
-            <h2 className="text-2xl font-semibold text-slate-100 mb-4">Stay in the loop</h2>
-            <SubstackSubscribe />
-          </section>
-        </article>
-      </Container>
-      <Footer />
-    </main>
+    <article className="article">
+      <a href="/blog/">← Writing</a>
+      <h1>{post.title}</h1>
+      <time dateTime={post.date}>{post.date.slice(0, 10)}</time>
+      <div dangerouslySetInnerHTML={{ __html: content }} />
+      <footer className="letter-footer">
+        <LetterSubscribe />
+      </footer>
+    </article>
   );
 }
 
@@ -52,15 +43,14 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
   }
 
   const title = `${post.title} | ${SITENAME}`;
+  const description = post.excerpt?.slice(0, 160) || post.title;
 
-  return {
+  return pageMetadata({
     title,
-    openGraph: {
-      title,
-      images: [post.featuredImage ],
-      // images: [post.ogImage.url],
-    },
-  };
+    description,
+    path: `/blog/${post.slug}/`,
+    ogImage: postOpenGraphImagePath(post.slug),
+  });
 }
 
 export async function generateStaticParams() {
