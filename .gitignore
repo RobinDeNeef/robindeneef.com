@@ -19,7 +19,6 @@
 
 # production
 /build
-/public/rss.xml
 
 # misc
 .DS_Store
