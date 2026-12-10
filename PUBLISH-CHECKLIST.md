@@ -6,3 +6,7 @@
 - [ ] Skim homepage intro + post footers: inline signup copy is fixed; body copy on home is yours to tune.
 - [ ] Confirm Substack: submit the inline form once on preview and complete the confirm email.
 - [ ] Add Plausible goal **Signup** (custom event) in the Plausible dashboard if not already there.
+
+## Launch letters
+
+Fill every `[ROBIN …]` line in `_posts/009-ten-clicks.mdx` and `_posts/010-i-hired-a-raccoon.mdx`, set `draft: false`, then merge this content PR after **#5**.
