@@ -21,7 +21,7 @@ export default async function Post(props: Params) {
       <a href="/blog/">← Writing</a>
       <h1>{post.title}</h1>
       <time dateTime={post.date}>{post.date.slice(0, 10)}</time>
-      <div dangerouslySetInnerHTML={{ __html: content }} />
+      <div className="post-body" dangerouslySetInnerHTML={{ __html: content }} />
       <footer className="letter-footer">
         <LetterSubscribe />
       </footer>
