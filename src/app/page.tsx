@@ -1,6 +1,8 @@
-import Image from "next/image";
+import { SiLinkedin, SiX } from "react-icons/si";
+import StoryLink from "./_components/story-link";
+import { getPostBySlug } from "@/lib/api";
 import Portrait from "./_components/portrait";
-import LetterSubscribe from "@/components/LetterSubscribe";
+import SubscribeDialog from "@/components/SubscribeDialog";
 import { pageMetadata } from "@/lib/metadata-helpers";
 import { SITENAME } from "@/lib/constants";
 
@@ -16,50 +18,43 @@ export default function Home() {
         <div>
           <h1>Hi, I’m Robin.</h1>
           <p>
-            I’m an entrepreneur in Ghent. At AdProphet, I help brands figure out which ads are worth
-            making next.
+            I build small internet businesses from Ghent. At{" "}
+            <a className="brand-mark" href="#work">AdProphet</a>, I help brands use
+            their ad data to decide what to make next.
           </p>
-          <p>
-            I also build small businesses. The question I keep coming back to is what would still
-            earn if I took a week off. That’s what I write about here.
-          </p>
-          <LetterSubscribe className="intro-subscribe" />
+          <p>Here I write about the experiments I run, what they earn, and what I’d do differently.</p>
+          <div className="actions">
+            <SubscribeDialog />
+            <a href="/blog/">Browse the articles →</a>
+          </div>
         </div>
         <div className="portrait">
           <Portrait />
+          <div className="portrait-socials" aria-label="Social profiles" role="group">
+            <a href="https://www.linkedin.com/in/robindeneef/" aria-label="LinkedIn">
+              <SiLinkedin aria-hidden="true" size={18} />
+            </a>
+            <a href="https://x.com/RobinDeNeef" aria-label="X">
+              <SiX aria-hidden="true" size={16} />
+            </a>
+          </div>
         </div>
       </section>
       <div className="lower">
         <section id="writing">
           <h2>From the archive</h2>
-          <a className="story" href="/blog/003-build-a-lamp/">
-            <Image
-              className="story-thumb"
-              src="/images/makerlog/003-build-a-lamp.jpeg"
-              alt="SleepyLight lamp build"
-              width={80}
-              height={80}
-            />
-            <div>
-              <small>Makerlog · January 2022</small>
-              <h3>Building SleepyLight</h3>
-            </div>
-          </a>
-          <a className="story" href="/blog/002-side-project-cemetery/">
-            <div>
-              <small>Makerlog</small>
-              <h3>The side-project cemetery</h3>
-            </div>
-          </a>
-          <a href="/blog/">Browse all writing →</a>
+          <div className="archive-picks">
+            {["003-build-a-lamp", "002-side-project-cemetery"].map(slug =>
+              <StoryLink key={slug} post={getPostBySlug(slug)} />)}
+          </div>
+          <a href="/blog/">All articles →</a>
         </section>
         <section id="work" className="work">
           <h2>AdProphet</h2>
           <p>
-            If you run ads for a consumer brand, this is where I do my client work. I look at what
-            people bought after clicking an ad and help your team decide what to test next.
+            Which ad deserves another round of budget? I connect the ads people clicked with what they bought, then help your creative team plan its next test.
           </p>
-          <a href="https://adprophet.xyz">Visit AdProphet ↗</a>
+          <a className="cta" href="https://adprophet.xyz">Work with me at AdProphet ↗</a>
         </section>
       </div>
     </>

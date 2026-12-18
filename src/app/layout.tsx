@@ -74,9 +74,8 @@ export default function RootLayout({
         <main>
           <nav aria-label="Primary">
             <a href="/">Robin De Neef</a>
-            <a href="/blog/">Writing</a>
-            <a href="/escape-velocity/">Escape Velocity</a>
-            <a href="/#work">Work with me</a>
+            <a href="/blog/">Articles</a>
+            <a className="nav-work" href="/#work">Work with me</a>
           </nav>
           {children}
           <SiteFooter />

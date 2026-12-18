@@ -11,7 +11,6 @@ const pages = [
   ["home", "/"],
   ["blog-index", "/blog/"],
   ["post", "/blog/003-build-a-lamp/"],
-  ["escape-velocity", "/escape-velocity/"],
 ];
 const widths = [390, 1280];
 
