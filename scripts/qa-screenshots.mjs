@@ -10,8 +10,8 @@ const base = "http://127.0.0.1:3456";
 const pages = [
   ["home", "/"],
   ["blog-index", "/blog/"],
+  ["about", "/about/"],
   ["post", "/blog/003-build-a-lamp/"],
-  ["escape-velocity", "/escape-velocity/"],
 ];
 const widths = [390, 1280];
 

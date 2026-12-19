@@ -3,7 +3,10 @@ import {useEffect, useRef} from "react";
 export default function Portrait(){
   const ref = useRef<HTMLButtonElement>(null);
   const timeout = useRef<number | undefined>(undefined);
-  useEffect(() => () => window.clearTimeout(timeout.current), []);
+  useEffect(() => {
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) play(true);
+    return () => window.clearTimeout(timeout.current);
+  }, []);
   function play(restart: boolean){
     const button = ref.current;
     if (!button || (!restart && button.classList.contains("is-playing"))) return;

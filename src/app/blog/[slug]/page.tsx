@@ -1,10 +1,11 @@
+import DateFormatter from "@/app/_components/date-formatter";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllPosts, getPostBySlug, showDraftPosts } from "@/lib/api";
 import { SITENAME } from "@/lib/constants";
 import { pageMetadata, postOpenGraphImagePath } from "@/lib/metadata-helpers";
 import markdownToHtml from "@/lib/markdownToHtml";
-import LetterSubscribe from "@/components/LetterSubscribe";
+
 
 export default async function Post(props: Params) {
   const params = await props.params;
@@ -17,14 +18,12 @@ export default async function Post(props: Params) {
   const content = await markdownToHtml(post.content || "");
 
   return (
-    <article className="article">
-      <a href="/blog/">← Writing</a>
+    <article className="article post">
+      <a href="/blog/">← Articles</a>
       <h1>{post.title}</h1>
-      <time dateTime={post.date}>{post.date.slice(0, 10)}</time>
+      <DateFormatter dateString={post.date} />
       <div className="post-body" dangerouslySetInnerHTML={{ __html: content }} />
-      <footer className="letter-footer">
-        <LetterSubscribe />
-      </footer>
+
     </article>
   );
 }
