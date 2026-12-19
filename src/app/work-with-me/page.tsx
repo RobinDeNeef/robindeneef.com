@@ -60,11 +60,17 @@ export default function WorkWithMe() {
 
       <h2 id="contact">Start a conversation</h2>
       <p>
-        Send me a message on LinkedIn. Tell me what your team is trying to do and where it gets
-        stuck. A few sentences is plenty, and if I’m not the right person I’ll say so.
+        Pick a time for a 30-minute call. Tell me what your team is trying to do and where it gets
+        stuck, and if I’m not the right person I’ll say so.
       </p>
       <p>
-        <a className={`cta ${track("Enquiry click", { source: "Work with me" })}`} href={LINKS.linkedin}>
+        <a className={`cta ${track("Enquiry click", { method: "Booking" })}`} href={LINKS.booking}>
+          Book a 30-minute call ↗
+        </a>
+      </p>
+      <p>
+        Rather write first?{" "}
+        <a className={`text-link ${track("Enquiry click", { method: "LinkedIn" })}`} href={LINKS.linkedin}>
           Message me on LinkedIn ↗
         </a>
       </p>

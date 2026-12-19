@@ -7,6 +7,7 @@ export const LINKS = {
   substack: "https://robindeneef.substack.com/",
   substackArchive: "https://robindeneef.substack.com/archive",
   substackSubscribe: "https://robindeneef.substack.com/subscribe",
+  booking: "https://stan.store/robindeneef/p/30-minute-meeting",
   adProphet: "https://adprophet.io/",
   sobrino: "https://sobrinostudios.com/",
 };

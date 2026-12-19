@@ -1,7 +1,6 @@
 # Launch checklist
 
 - [ ] Read About and Work with me, and correct anything that isn't true.
-- [ ] Choose how people contact you (now: LinkedIn message).
 - [ ] Rename the Substack publication to "Letters from Robin".
 - [ ] Do one real signup on the preview, including the confirmation email.
 - [ ] Add the Plausible goals: `Signup`, `Ad Prophet click`, `Enquiry click`, `Article CTA`.
