@@ -34,7 +34,7 @@ export default function About() {
         <strong>AdProphet</strong> is where most of my working hours go. I connect the ads people
         clicked with what they actually bought, then help creative teams decide which ad deserves
         another round of budget and what to test next.{" "}
-        <a href="https://adprophet.xyz">Have a look at AdProphet ↗</a>
+        <a href="https://adprophet.io">Have a look at AdProphet ↗</a>
       </p>
 
       <h2>Building in public</h2>
