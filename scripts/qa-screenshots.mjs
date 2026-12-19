@@ -9,6 +9,8 @@ const base = "http://127.0.0.1:3456";
 
 const pages = [
   ["home", "/"],
+  ["work-with-me", "/work-with-me/"],
+  ["escape-velocity", "/escape-velocity/"],
   ["blog-index", "/blog/"],
   ["about", "/about/"],
   ["post", "/blog/003-build-a-lamp/"],
