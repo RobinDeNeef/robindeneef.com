@@ -18,7 +18,7 @@ export default async function Post(props: Params) {
   const content = await markdownToHtml(post.content || "");
 
   return (
-    <article className="article">
+    <article className="article post">
       <a href="/blog/">← Articles</a>
       <h1>{post.title}</h1>
       <DateFormatter dateString={post.date} />

@@ -2,6 +2,7 @@ import { SITENAME, SITE_DESCRIPTION, SITE_URL } from "@/lib/constants";
 import type { Metadata } from "next";
 import PlausibleProvider from "next-plausible";
 import SiteFooter from "./_components/site-footer";
+import SiteHeader from "./_components/site-header";
 
 import "./globals.css";
 
@@ -72,11 +73,7 @@ export default function RootLayout({
       <body>
         {/* <ThemeSwitcher /> */}
         <main>
-          <nav aria-label="Primary">
-            <a href="/">Robin De Neef</a>
-            <a href="/blog/">Articles</a>
-            <a className="nav-work" href="/#work">Work with me</a>
-          </nav>
+          <SiteHeader />
           {children}
           <SiteFooter />
         </main>
