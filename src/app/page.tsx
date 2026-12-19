@@ -51,10 +51,12 @@ export default function Home() {
         </section>
         <section id="work" className="work">
           <h2>AdProphet</h2>
-          <p>
-            Which ad deserves another round of budget? I connect the ads people clicked with what they bought, then help your creative team plan its next test.
-          </p>
-          <a className="cta" href="https://adprophet.io">Work with me at AdProphet ↗</a>
+          <div className="work-panel">
+            <p>
+              Which ad deserves another round of budget? I connect the ads people clicked with what they bought, then help your creative team plan its next test.
+            </p>
+            <a className="cta" href="https://adprophet.io">Work with me at AdProphet ↗</a>
+          </div>
         </section>
       </div>
     </>
