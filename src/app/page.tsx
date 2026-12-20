@@ -9,7 +9,7 @@ import { homeData } from "@/lib/structured-data";
 import { SITENAME } from "@/lib/constants";
 
 export const metadata = pageMetadata({
-  title: `${SITENAME} — building with technology, marketing and AI`,
+  title: `${SITENAME} | AI and data for marketing teams, Belgium`,
   path: "/",
 });
 
@@ -21,8 +21,8 @@ export default function Home() {
         <div>
           <h1>Hi, I’m Robin.</h1>
           <p>
-            I’m a data engineer turned entrepreneur. I help marketing teams turn their data into
-            better decisions, automate repetitive work and put AI to practical use.
+            I’m a data engineer turned entrepreneur in Ghent, Belgium. I help marketing teams
+            turn their data into better decisions, automate repetitive work and put AI to practical use.
           </p>
           <p>
             Before this I led data and AI at a D2C brand while it grew from €1M to €60M in revenue.

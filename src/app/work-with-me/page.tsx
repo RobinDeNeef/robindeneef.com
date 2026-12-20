@@ -3,9 +3,9 @@ import { pageMetadata } from "@/lib/metadata-helpers";
 import { SITENAME } from "@/lib/constants";
 
 export const metadata = pageMetadata({
-  title: `Work with me | ${SITENAME}`,
+  title: `AI operator for marketing teams in Belgium | ${SITENAME}`,
   description:
-    "Robin De Neef is an AI operator and technical partner for marketing teams: connected data, AI-powered reporting, agents and internal tools.",
+    "Robin De Neef is an AI operator for marketing teams, based in Ghent. Weekly reporting, ad creative analysis and tracking, built for you and kept running.",
   path: "/work-with-me/",
 });
 
