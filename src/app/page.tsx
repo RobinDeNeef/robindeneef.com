@@ -21,20 +21,20 @@ export default function Home() {
         <div>
           <h1>Hi, I’m Robin.</h1>
           <p>
-            I’m an entrepreneur with a background in data engineering. I build technology at the
-            intersection of marketing, data and AI.
+            I’m a data engineer turned entrepreneur. I help marketing teams turn their data into
+            better decisions, automate repetitive work and put AI to practical use.
           </p>
           <p>
-            I’m currently building <a className="brand-mark" href="#work">Ad Prophet</a>, where I
-            help marketing teams turn data into decisions and AI into practical systems.
+            I’m also building <a className="brand-mark" href="#work">Ad Prophet</a>, to help brands
+            get more revenue out of their ad spend.
           </p>
           <p>
-            Here I share what I’m building, what I’m learning, and my thoughts on technology and
-            entrepreneurship.
+            Here I share ideas, experiments and lessons from where marketing, technology and
+            entrepreneurship meet.
           </p>
           <div className="actions">
-            <a className="cta" href="#letter-email">Get my next letter</a>
-            <a href="/blog/">Browse my writing →</a>
+            <a className="cta" href="/work-with-me/">See how I can help</a>
+            <a href="#letter-email">Get my next letter</a>
           </div>
         </div>
         <div className="portrait">
