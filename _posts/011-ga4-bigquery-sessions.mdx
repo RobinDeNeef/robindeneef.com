@@ -32,11 +32,11 @@ GA4's interface builds sessions for you, and then samples, thresholds and rolls 
 
 1. **A session isn't a row, it's a key.** A session is `user_pseudo_id` + the `ga_session_id` event parameter. Neither alone is unique.
 2. **Everything useful is in `event_params`.** Each param is a key with a value in one of four typed columns (`string_value`, `int_value`, …). You pull them out with a small subquery per param.
-3. **Traffic source lives on the first events of the session.** Take the first non-null `source` / `medium` / `campaign` in time order, and default the rest to direct.
+3. **Traffic source is messy.** It sits on some events and not on others, and your own site can show up as a referrer. Take the first source in time order that isn't your own domain. If nothing is left, say so, instead of calling it direct.
 
 ## The query
 
-Swap in your project and dataset, set the dates, run.
+Swap in your project and dataset, put your own domain where it says `yourshop\.com`, set the dates, run.
 
 ```sql
 WITH events AS (
@@ -51,8 +51,7 @@ WITH events AS (
     (SELECT value.string_value FROM UNNEST(event_params) WHERE key = 'medium') AS ev_medium,
     (SELECT value.string_value FROM UNNEST(event_params) WHERE key = 'campaign') AS ev_campaign,
     device.category AS device_category,
-    ecommerce.purchase_revenue AS purchase_revenue,
-    ecommerce.transaction_id AS transaction_id
+    ecommerce.purchase_revenue AS purchase_revenue
   FROM `your-project.analytics_123456789.events_*`
   WHERE _TABLE_SUFFIX BETWEEN '20261101' AND '20261130'
 ),
@@ -61,9 +60,14 @@ sessions AS (
   SELECT
     CONCAT(user_pseudo_id, '.', CAST(ga_session_id AS STRING)) AS session_key,
     MIN(event_date) AS session_date,
-    ARRAY_AGG(ev_source IGNORE NULLS ORDER BY event_timestamp LIMIT 1)[SAFE_OFFSET(0)] AS source,
-    ARRAY_AGG(ev_medium IGNORE NULLS ORDER BY event_timestamp LIMIT 1)[SAFE_OFFSET(0)] AS medium,
-    ARRAY_AGG(ev_campaign IGNORE NULLS ORDER BY event_timestamp LIMIT 1)[SAFE_OFFSET(0)] AS campaign,
+    -- first source that isn't your own site; source, medium and campaign stay together
+    ARRAY_AGG(
+      IF(ev_source IS NULL OR REGEXP_CONTAINS(ev_source, r'(^|\.)yourshop\.com$'),
+         NULL,
+         STRUCT(ev_source AS source, ev_medium AS medium, ev_campaign AS campaign))
+      IGNORE NULLS ORDER BY event_timestamp LIMIT 1
+    )[SAFE_OFFSET(0)] AS traffic,
+    COUNTIF(ev_source IS NOT NULL) > 0 AS has_any_source,
     ARRAY_AGG(IF(event_name = 'page_view', page_location, NULL) IGNORE NULLS
               ORDER BY event_timestamp LIMIT 1)[SAFE_OFFSET(0)] AS landing_page,
     ANY_VALUE(device_category) AS device_category,
@@ -73,20 +77,27 @@ sessions AS (
     COUNTIF(event_name = 'purchase') > 0       AS reached_purchase,
     SUM(IF(event_name = 'purchase', COALESCE(purchase_revenue, 0), 0)) AS revenue
   FROM events
-  WHERE ga_session_id IS NOT NULL
+  WHERE user_pseudo_id IS NOT NULL AND ga_session_id IS NOT NULL
   GROUP BY 1
 )
 
 SELECT
-  *,
+  * EXCEPT (traffic, has_any_source),
+  traffic.source,
+  traffic.medium,
+  traffic.campaign,
   CASE
-    WHEN source IS NULL OR source = '(direct)' OR medium = '(none)' THEN 'Direct'
-    WHEN medium IN ('cpc', 'ppc', 'paidsearch') THEN 'Paid Search'
-    WHEN medium = 'organic' THEN 'Organic Search'
-    WHEN REGEXP_CONTAINS(medium, r'^(social|social-network|social-media|sm)$') THEN 'Organic Social'
-    WHEN REGEXP_CONTAINS(medium, r'e-?mail') THEN 'Email'
-    WHEN medium = 'affiliate' THEN 'Affiliates'
-    WHEN medium = 'referral' THEN 'Referral'
+    WHEN traffic.source IS NULL AND has_any_source THEN 'Own site only'
+    WHEN traffic.source IS NULL THEN 'No source recorded'
+    WHEN traffic.source = '(direct)' THEN 'Direct'
+    WHEN traffic.medium IN ('cpc', 'ppc', 'paidsearch')
+      AND REGEXP_CONTAINS(traffic.source, r'google|bing|yahoo|duckduckgo') THEN 'Paid Search'
+    WHEN REGEXP_CONTAINS(traffic.medium, r'^(cpc|ppc|paid.*)$') THEN 'Paid Social / Other'
+    WHEN traffic.medium = 'organic' THEN 'Organic Search'
+    WHEN REGEXP_CONTAINS(traffic.medium, r'^(social|social-network|social-media|sm)$') THEN 'Organic Social'
+    WHEN REGEXP_CONTAINS(traffic.medium, r'e-?mail') THEN 'Email'
+    WHEN traffic.medium = 'affiliate' THEN 'Affiliates'
+    WHEN traffic.medium = 'referral' THEN 'Referral'
     ELSE 'Unassigned'
   END AS channel
 FROM sessions
@@ -94,21 +105,28 @@ FROM sessions
 
 The channel rules are a simplified version of GA4's default channel grouping. Extend them with your own campaign naming, which is the point of owning the SQL.
 
+Google has since added a `session_traffic_source_last_click` record to the export, with the last-click source, medium and campaign per session. If your tables have it, compare it with this query. The public sample below is from 2021 and doesn't, so here I build the source from the events.
+
 ## What it shows on real data
 
 I ran it on Google's public GA4 sample: the Google Merchandise Store, January 2021.
 
 | Channel | Sessions | Viewed a product | Added to cart | Checkout | Purchased | Revenue |
 |---|---:|---:|---:|---:|---:|---:|
-| Direct | 46,478 | 4,194 | 422 | 121 | 63 | $3.9k |
-| Organic Search | 36,813 | 9,406 | 1,649 | 831 | 348 | $16.7k |
-| Referral | 24,642 | 7,347 | 2,054 | 1,053 | 624 | $32.1k |
-| Paid Search | 1,792 | 348 | 53 | 11 | 9 | $0.6k |
+| No source recorded | 37,428 | 2,322 | 57 | 0 | 0 | $0 |
+| Organic Search | 36,832 | 9,420 | 1,661 | 857 | 358 | $17.2k |
+| Own site only | 15,690 | 4,843 | 1,278 | 589 | 349 | $18.3k |
+| Direct | 9,083 | 1,894 | 369 | 127 | 65 | $4.0k |
+| Referral | 8,828 | 2,434 | 744 | 420 | 256 | $12.9k |
+| Unassigned | 7,844 | 1,701 | 346 | 145 | 72 | $4.2k |
+| Paid Search | 1,800 | 353 | 57 | 12 | 10 | $0.7k |
 
-Two things jump out, and neither is visible on GA4's default reports pages:
+Affiliates and Email are left out because they're tiny. Most of "Unassigned" is traffic Google has masked in the public sample.
 
-- **Referral does the work.** Fewer sessions than Organic, almost double the revenue. 2.5% of referral sessions buy, against 0.9% for organic. Before anyone spends on paid search, they should find out who those referrers are.
-- **Direct is mostly noise.** The biggest channel by sessions, with the weakest funnel: 9% view a product. That's usually untagged traffic, bots and returning staff, not "brand love".
+Two things jump out:
+
+- **The shop's best "channel" is the shop.** In 15,690 sessions, the only recorded source is the store's own domain. They bring in $18.3k, 32% of all revenue. In a simple version of this query they count as Referral, and Referral looks like the star of the month. It isn't. Those visitors came from somewhere, and the tracking lost it. Fix that before you move any budget.
+- **No source isn't the same as direct.** 37,428 sessions have no source at all, and not one of them bought anything. Call them "Direct" and your direct traffic looks five times bigger than it is, with a terrible conversion rate.
 
 Now that sessions are rows, this is a `GROUP BY` away. So is "which landing pages start the sessions that buy", or the funnel split by device.
 
