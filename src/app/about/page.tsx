@@ -36,7 +36,12 @@ export default function About() {
         recommend one of the two.
       </p>
       <p>
-        Since then my work has moved closer and closer to marketing. Marketing teams rarely lack
+        Most of that work was for one company: I was the Data &amp; AI Lead at a D2C pet food brand
+        while it grew from €1M to €60M in revenue. On the first of August 2025 I left to build my
+        own business.
+      </p>
+      <p>
+        Along the way my work moved closer and closer to marketing. Marketing teams rarely lack
         data. What’s missing is the step from a number on a dashboard to knowing what to do on
         Monday morning. That step is what I work on now, and AI has made a lot more of it possible.
       </p>

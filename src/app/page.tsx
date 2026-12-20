@@ -3,7 +3,7 @@ import StoryLink from "./_components/story-link";
 import JsonLd from "./_components/json-ld";
 import Portrait from "./_components/portrait";
 import { getSelectedPosts } from "@/lib/api";
-import { LINKS, track, withCampaign } from "@/lib/links";
+import { LINKS } from "@/lib/links";
 import { pageMetadata } from "@/lib/metadata-helpers";
 import { homeData } from "@/lib/structured-data";
 import { SITENAME } from "@/lib/constants";
@@ -25,7 +25,8 @@ export default function Home() {
             better decisions, automate repetitive work and put AI to practical use.
           </p>
           <p>
-            I’m also building <a className="brand-mark" href="#work">Ad Prophet</a>, to help brands
+            Before this I led data and AI at a D2C brand while it grew from €1M to €60M in revenue.
+            Now I’m building <a className="brand-mark" href="#work">Ad Prophet</a>, to help brands
             get more revenue out of their ad spend.
           </p>
           <p>
@@ -72,12 +73,7 @@ export default function Home() {
                 recommendations.
               </p>
             </div>
-            <a
-              className={`text-link ${track("Ad Prophet click", { source: "Homepage" })}`}
-              href={withCampaign(LINKS.adProphet, "homepage")}
-            >
-              Explore Ad Prophet ↗
-            </a>
+            <a className="text-link" href="/work-with-me/">See how I work with teams</a>
           </div>
         </section>
       </div>

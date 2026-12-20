@@ -1,4 +1,4 @@
-import { LINKS, track, withCampaign } from "@/lib/links";
+import { LINKS, track } from "@/lib/links";
 import { pageMetadata } from "@/lib/metadata-helpers";
 import { SITENAME } from "@/lib/constants";
 
@@ -32,30 +32,31 @@ export default function WorkWithMe() {
         <li>You need a tool that doesn’t exist yet, and have nobody to build it.</li>
       </ul>
 
-      <h2>What I can build with you</h2>
-      <dl>
-        <dt>Marketing data infrastructure</dt>
-        <dd>Your ad platforms, web analytics and sales in one place, with definitions everyone trusts.</dd>
-        <dt>Cross-channel intelligence and reporting</dt>
-        <dd>Reports that write themselves, explain what changed and suggest what to look at next.</dd>
-        <dt>Creative performance analysis</dt>
-        <dd>Which ads work, what they have in common, and what’s worth testing next.</dd>
-        <dt>AI agents and automations</dt>
-        <dd>Custom helpers for the recurring work in your team, with a person in charge of the decisions.</dd>
-        <dt>Dashboards and internal tools</dt>
-        <dd>Small applications built around the way your team already works.</dd>
-      </dl>
-
-      <h2>Where Ad Prophet fits in</h2>
+      <h2>How we’d work together</h2>
+      <h3>1. Find the bottleneck</h3>
       <p>
-        Ad Prophet is the venture I’m building around this work, starting with creative
-        intelligence. If your main question is which ads to make next, start there.{" "}
-        <a
-          className={`text-link ${track("Ad Prophet click", { source: "Work with me" })}`}
-          href={withCampaign(LINKS.adProphet, "work-with-me")}
-        >
-          Explore Ad Prophet ↗
-        </a>
+        I look at your data, your reports and where your team loses time. You get a short list of
+        what to fix first.
+      </p>
+      <h3>2. Fix one thing</h3>
+      <p>I build it with your team, for a fixed price.</p>
+      <h3>3. Keep it running</h3>
+      <p>
+        Data sources break and questions change. For a fixed monthly fee I check the output, repair
+        what breaks and keep improving it.
+      </p>
+
+      <h2>What I can look after for you</h2>
+      <dl>
+        <dt>Your weekly report</dt>
+        <dd>What changed, why, and what to do next.</dd>
+        <dt>Your creative analysis</dt>
+        <dd>Which ads work, what they have in common, and briefs for the next ones.</dd>
+        <dt>Your tracking and product feed</dt>
+        <dd>A warning when something breaks, and the fix.</dd>
+      </dl>
+      <p>
+        AI does much of the recurring work. I check it, and your team makes the decisions.
       </p>
 
       <h2 id="contact">Start a conversation</h2>
