@@ -1,293 +1,89 @@
-import React from 'react';
-import * as motion from "motion/react-client";
+import { pageMetadata } from "@/lib/metadata-helpers";
+import { SITENAME } from "@/lib/constants";
 
-import { LuChevronDown, LuZap, LuMail, LuTrendingUp, LuSparkles, LuTwitch, LuLinkedin } from "react-icons/lu";
-import { SiX } from 'react-icons/si';
-import RevenueTracker from '@/components/escape-velocity/RevenueTracker';
-import LiveStats from '@/components/escape-velocity/LiveStats';
-import Link from 'next/link';
-import {
-  archiveMissionsData,
-  portfolioNow,
-} from '@/data/escape-velocity';
+export const metadata = pageMetadata({
+  title: `Reaching Escape Velocity (archived) | ${SITENAME}`,
+  description:
+    "The archived page of Robin De Neef’s indie hacking experiment: a public attempt to reach €10K in revenue with small digital products.",
+  path: "/escape-velocity/",
+});
 
-function MissionDescription({
-  description,
-  descriptionLinks,
-}: {
-  description: string;
-  descriptionLinks?: { label: string; href: string }[];
-}) {
-  if (!descriptionLinks?.length) {
-    return <p className="text-[#46584b] text-sm sm:text-base leading-relaxed">{description}</p>;
-  }
-  const [firstLink] = descriptionLinks;
-  const parts = description.split(firstLink.label);
+// A record of the page as it last stood. The numbers aren't meant to be updated.
+const stats = [
+  ["Total revenue", "€22.21"],
+  ["Monthly recurring revenue", "€0"],
+  ["Apps launched", "0"],
+];
+
+const missions = [
+  {
+    name: "1K Challenge",
+    description: (
+      <>
+        I joined <a href="https://aliabdaal.com">Ali Abdaal’s</a> $1K Challenge to create and scale
+        digital products to $1,000 in revenue each. This mission focuses on rapid product
+        development, market validation, and scaling strategies to reach the first major revenue
+        milestone.
+      </>
+    ),
+    products: [
+      ["A.S.S.E.T. AI Automation", "For sale", "asset-ai"],
+      ["€1 Support Package", "For sale", "support"],
+      ["Ecommerce KPI Kit", "Pre-order", "kpi-kit"],
+    ],
+  },
+  {
+    name: "RevenueCat Shipathon",
+    description: (
+      <>
+        RevenueCat is organising a mobile app hackathon with $300,000 in prizes. To participate I’m
+        building an app based on the 12 week year that will use AI to give you one task a day to
+        move the needle towards your goals.
+      </>
+    ),
+    products: [["MoveTheNeedle", "In development", "move-the-needle"]],
+  },
+];
+
+export default function EscapeVelocity() {
   return (
-    <p className="text-[#46584b] text-sm sm:text-base leading-relaxed">
-      {parts[0]}
-      <a
-        href={firstLink.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="underline text-[#294637] hover:text-blue-300"
-      >
-        {firstLink.label}
-      </a>
-      {parts[1]}
-    </p>
-  );
-}
+    <section className="letter-page">
+      <h1>Reaching Escape Velocity</h1>
+      <p className="lead">My journey to €10K revenue</p>
+      <p className="archive-note">
+        <strong>This is an archived experiment.</strong> In 2025 I tried indie hacking in public:
+        small digital products, with the revenue on this page. I no longer update it, and the
+        products below aren’t on offer here. What I’m building today is on{" "}
+        <a href="/about/">my about page</a>, and new updates appear in{" "}
+        <a href="/blog/">my writing</a>.
+      </p>
 
-function ProductCard({
-  product,
-}: {
-  product: (typeof archiveMissionsData)[0]['products'][0];
-}) {
-  const hasLink = product.link && product.link !== '#';
-  const inner = (
-    <div className="min-h-full bg-[#f1f0e7] border border-[#c6cabc] rounded-lg p-3 flex flex-col items-center justify-center">
-      <div className="flex flex-col items-center">
-        {product.image && (
-          <img
-            src={product.image}
-            alt={product.name}
-            className="w-20 h-20 mb-2 rounded"
-          />
-        )}
-        <p className="text-sm sm:text-base text-[#46584b] text-center">{product.name}</p>
-      </div>
-      {product.ctaType === 'buy' && hasLink && (
-        <p className="mt-2 px-3 py-1 text-xs rounded-sm bg-green-700 text-white font-semibold border border-green-500">
-          Buy Now
-        </p>
-      )}
-      {product.ctaType === 'preorder' && (
-        <span className="mt-2 px-3 py-1 text-sm rounded-md bg-blue-700 text-white font-semibold border border-blue-500">
-          Preorder
-        </span>
-      )}
-      {product.ctaType === 'support' && (
-        <span className="mt-2 px-3 py-1 text-sm rounded-md bg-yellow-700 text-white font-semibold border border-yellow-500">
-          Support
-        </span>
-      )}
-      {product.ctaType === 'development' && (
-        <span className="mt-2 px-3 py-1 text-xs rounded-full bg-blue-900 text-blue-300 border border-blue-600 font-semibold">
-          In Development
-        </span>
-      )}
-    </div>
-  );
-
-  if (hasLink) {
-    return (
-      <Link href={product.link!} className="block">
-        {inner}
-      </Link>
-    );
-  }
-  return inner;
-}
-
-function App() {
-  return (
-    <div className="velocity">
-      <div className="relative z-10">
-        
-        <section className="container mx-auto px-4 sm:px-6 py-12 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <h1 className="text-3xl sm:text-5xl md:text-7xl font-bold mb-4 sm:mb-6  leading-tight">
-              Reaching Escape Velocity
-            </h1>
-            <p className="text-lg sm:text-xl md:text-2xl text-[#46584b] mb-3 sm:mb-4">
-              Building products in public
-            </p>
-          </motion.div>
-
-          <div className="mx-auto max-w-4xl bg-[#f1f0e7] border border-[#c6cabc] rounded-xl hover:border-purple-500 transition-colors">
-            <RevenueTracker />
+      <h2>Where it ended</h2>
+      <dl className="ev-stats">
+        {stats.map(([label, value]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
           </div>
-        </section>
+        ))}
+      </dl>
 
-        <section className="container mx-auto px-4 sm:px-6 py-4">
-          <div className="mx-auto w-64">
-              <a
-                href="https://robindeneef.substack.com"
-                className="flex items-center gap-2 bg-[#294637] text-white hover:bg-[#25382e] px-6 py-2 sm:py-4 rounded-lg transition-colors text-lg w-full justify-center"
-                aria-label="Follow along on Substack"
-              >
-                <LuMail className="w-6 h-6" aria-hidden />
-                Follow Along
-              </a>
-          </div>
-        </section>
-
-        <section className="container mx-auto px-4 sm:px-6 py-8 sm:py-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mb-8 sm:mb-6"
-          >
-            <h2 className="text-2xl sm:text-3xl font-bold mb-6 sm:mb-8 flex items-center justify-center gap-3">
-              <LuTrendingUp className="text-[#294637]" />
-              Live Stats
-            </h2>
-            <LiveStats />
-          </motion.div>
-        </section>
-
-        <section className="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-2xl sm:text-3xl font-bold mb-6 sm:mb-8 text-center">Now</h2>
-            <div className="max-w-4xl mx-auto grid gap-4 sm:grid-cols-3">
-              {portfolioNow.map((item) => (
-                <div
-                  key={item.name}
-                  className="bg-[#f1f0e7] border border-[#c6cabc] rounded-xl p-4 sm:p-5 hover:border-emerald-500 transition-colors"
-                >
-                  <h3 className="text-lg font-semibold text-[#294637] mb-2">
-                    {item.href ? (
-                      <a
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hover:underline"
-                      >
-                        {item.name}
-                      </a>
-                    ) : (
-                      item.name
-                    )}
-                  </h3>
-                  <p className="text-[#46584b] text-sm mb-3">{item.description}</p>
-                  <span className="text-xs uppercase tracking-wide text-[#46584b]">{item.status}</span>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        </section>
-
-        <section className="container mx-auto px-4 sm:px-6 py-8 sm:py-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-2xl sm:text-3xl font-bold mb-6 sm:mb-8 text-center flex items-center justify-center gap-3">
-              <LuSparkles className="text-[#294637]" />
-              Archive
-            </h2>
-
-            <div className="max-w-4xl mx-auto space-y-4 sm:space-y-6">
-              {archiveMissionsData.map((mission, index) => (
-                <div
-                  key={mission.name}
-                  className="bg-[#f1f0e7] border border-[#c6cabc] rounded-xl p-4 sm:p-6 hover:border-blue-500 transition-colors group"
-                >
-                  <motion.details
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                    viewport={{ once: true }}
-                  >
-                    <summary className="text-lg sm:text-xl font-semibold text-[#294637] cursor-pointer flex items-center justify-between list-none">
-                      <span className="flex items-center gap-3 flex-wrap">
-                        <LuZap className="w-5 h-5 shrink-0" />
-                        {mission.name}
-                        {mission.period && (
-                          <span className="text-sm font-normal text-[#46584b]">{mission.period}</span>
-                        )}
-                      </span>
-                      <LuChevronDown className="w-5 h-5 transform transition-transform duration-300 group-open:rotate-180 shrink-0" />
-                    </summary>
-                    <div className="mt-4">
-                      <MissionDescription
-                        description={mission.description}
-                        descriptionLinks={mission.descriptionLinks}
-                      />
-                    </div>
-                  </motion.details>
-                  <div className="mt-4">
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                      {mission.products.map((product, productIndex) => (
-                        <ProductCard key={productIndex} product={product} />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        </section>
-
-        <footer className="container mx-auto px-4 sm:px-6 py-8 sm:py-12 text-center border-t border-[#c6cabc]">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="space-y-4 sm:space-y-6"
-          >
-            <p className="text-sm sm:text-base text-[#46584b] px-4">
-              Following my journey? Let&apos;s connect and support each other!
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
-              <a
-                href="https://robindeneef.substack.com"
-                className="flex items-center gap-2 bg-[#294637] text-white hover:bg-[#25382e] px-4 sm:px-6 py-2 sm:py-3 rounded-lg transition-colors text-sm sm:text-base"
-                aria-label="Newsletter on Substack"
-              >
-                <LuMail className="w-5 h-5" aria-hidden />
-                Newsletter
-              </a>
-              <a
-                href="https://twitter.com/robindeneef"
-                className="flex items-center gap-2 bg-[#294637] text-white hover:bg-[#25382e] px-4 sm:px-6 py-2 sm:py-3 rounded-lg transition-colors text-sm sm:text-base"
-                aria-label="Follow on X"
-              >
-                <SiX className="w-5 h-5" aria-hidden />
-                Follow on X
-              </a>
-              <a
-                href="https://www.linkedin.com/in/robindeneef"
-                className="flex items-center gap-2 bg-[#294637] text-white hover:bg-[#25382e] px-4 sm:px-6 py-2 sm:py-3 rounded-lg transition-colors text-sm sm:text-base"
-                aria-label="LinkedIn profile"
-              >
-                <LuLinkedin className="w-5 h-5" aria-hidden />
-                LinkedIn
-              </a>
-              <a
-                href="https://twitch.tv/HiNeph"
-                className="flex items-center gap-2 bg-[#294637] text-white hover:bg-[#25382e] px-4 sm:px-6 py-2 sm:py-3 rounded-lg transition-colors text-sm sm:text-base"
-                aria-label="Twitch stream"
-              >
-                <LuTwitch className="w-5 h-5" aria-hidden />
-                Check a Stream
-              </a>
-            </div>
-
-            <p className="text-sm text-[#46584b]">
-              Here&apos;s to reaching escape velocity! 🚀
-            </p>
-          </motion.div>
-        </footer>
-      </div>
-    </div>
+      <h2>The missions</h2>
+      <p>Written at the time, and left as they were.</p>
+      {missions.map((mission) => (
+        <div key={mission.name}>
+          <h3>{mission.name}</h3>
+          <p>{mission.description}</p>
+          <ul className="ev-products">
+            {mission.products.map(([name, status, image]) => (
+              <li key={name}>
+                <img src={`/images/escape-velocity/${image}.png`} alt="" width="56" height="56" loading="lazy" />
+                <span>{name}<small>Then: {status.toLowerCase()}</small></span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
   );
 }
-
-export default App;

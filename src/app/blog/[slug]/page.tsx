@@ -1,10 +1,14 @@
+import ArticleCta from "@/app/_components/article-cta";
+import DateFormatter from "@/app/_components/date-formatter";
+import JsonLd from "@/app/_components/json-ld";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getAllPosts, getPostBySlug, showDraftPosts } from "@/lib/api";
+import { getAllPosts, getPostBySlug, getRelatedPosts, showDraftPosts } from "@/lib/api";
 import { SITENAME } from "@/lib/constants";
+import { CONTENT_TYPES } from "@/lib/content";
 import { pageMetadata, postOpenGraphImagePath } from "@/lib/metadata-helpers";
 import markdownToHtml from "@/lib/markdownToHtml";
-import LetterSubscribe from "@/components/LetterSubscribe";
+import { postData } from "@/lib/structured-data";
 
 export default async function Post(props: Params) {
   const params = await props.params;
@@ -15,16 +19,31 @@ export default async function Post(props: Params) {
   }
 
   const content = await markdownToHtml(post.content || "");
+  const related = getRelatedPosts(post);
 
   return (
-    <article className="article">
+    <article className="article post">
+      <JsonLd data={postData(post)} />
       <a href="/blog/">← Writing</a>
       <h1>{post.title}</h1>
-      <time dateTime={post.date}>{post.date.slice(0, 10)}</time>
+      <p className="post-meta">
+        By <a href="/about/" rel="author">{SITENAME}</a> · <DateFormatter dateString={post.date} />
+        {post.updated && <> · Updated <DateFormatter dateString={post.updated} /></>}
+        {" · "}{CONTENT_TYPES[post.type]}
+        {post.series && <> in the {post.series} series</>}
+      </p>
       <div className="post-body" dangerouslySetInnerHTML={{ __html: content }} />
-      <footer className="letter-footer">
-        <LetterSubscribe />
-      </footer>
+      {post.cta && <ArticleCta cta={post.cta} slug={post.slug} />}
+      {related.length > 0 && (
+        <aside className="keep-reading" aria-labelledby="keep-reading">
+          <h2 id="keep-reading">Keep reading</h2>
+          <ul>
+            {related.map((other) => (
+              <li key={other.slug}><a href={`/blog/${other.slug}/`}>{other.title}</a></li>
+            ))}
+          </ul>
+        </aside>
+      )}
     </article>
   );
 }
@@ -43,13 +62,13 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
   }
 
   const title = `${post.title} | ${SITENAME}`;
-  const description = post.excerpt?.slice(0, 160) || post.title;
 
   return pageMetadata({
     title,
-    description,
+    description: post.excerpt,
     path: `/blog/${post.slug}/`,
     ogImage: postOpenGraphImagePath(post.slug),
+    article: { published: post.date, updated: post.updated, tags: post.topics },
   });
 }
 

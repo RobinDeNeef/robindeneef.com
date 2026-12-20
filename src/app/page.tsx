@@ -1,65 +1,84 @@
-import Image from "next/image";
+import { SiLinkedin, SiX } from "react-icons/si";
+import StoryLink from "./_components/story-link";
+import JsonLd from "./_components/json-ld";
 import Portrait from "./_components/portrait";
-import LetterSubscribe from "@/components/LetterSubscribe";
+import { getSelectedPosts } from "@/lib/api";
+import { LINKS, track, withCampaign } from "@/lib/links";
 import { pageMetadata } from "@/lib/metadata-helpers";
+import { homeData } from "@/lib/structured-data";
 import { SITENAME } from "@/lib/constants";
 
 export const metadata = pageMetadata({
-  title: `${SITENAME} — entrepreneur in Ghent`,
+  title: `${SITENAME} — building with technology, marketing and AI`,
   path: "/",
 });
 
 export default function Home() {
   return (
     <>
+      <JsonLd data={homeData()} />
       <section className="intro">
         <div>
           <h1>Hi, I’m Robin.</h1>
           <p>
-            I’m an entrepreneur in Ghent. At AdProphet, I help brands figure out which ads are worth
-            making next.
+            I’m a data engineer turned entrepreneur. I help marketing teams turn their data into
+            better decisions, automate repetitive work and put AI to practical use.
           </p>
           <p>
-            I also build small businesses. The question I keep coming back to is what would still
-            earn if I took a week off. That’s what I write about here.
+            I’m also building <a className="brand-mark" href="#work">Ad Prophet</a>, to help brands
+            get more revenue out of their ad spend.
           </p>
-          <LetterSubscribe className="intro-subscribe" />
+          <p>
+            Here I share ideas, experiments and lessons from where marketing, technology and
+            entrepreneurship meet.
+          </p>
+          <div className="actions">
+            <a className="cta" href="/work-with-me/">See how I can help</a>
+            <a href="#letter-email">Get my next letter</a>
+          </div>
         </div>
         <div className="portrait">
           <Portrait />
+          <div className="portrait-socials" aria-label="Social profiles" role="group">
+            <a href={LINKS.linkedin} aria-label="LinkedIn">
+              <SiLinkedin aria-hidden="true" size={18} />
+            </a>
+            <a href={LINKS.x} aria-label="X">
+              <SiX aria-hidden="true" size={16} />
+            </a>
+          </div>
         </div>
       </section>
       <div className="lower">
         <section id="writing">
-          <h2>From the archive</h2>
-          <a className="story" href="/blog/003-build-a-lamp/">
-            <Image
-              className="story-thumb"
-              src="/images/makerlog/003-build-a-lamp.jpeg"
-              alt="SleepyLight lamp build"
-              width={80}
-              height={80}
-            />
-            <div>
-              <small>Makerlog · January 2022</small>
-              <h3>Building SleepyLight</h3>
-            </div>
-          </a>
-          <a className="story" href="/blog/002-side-project-cemetery/">
-            <div>
-              <small>Makerlog</small>
-              <h3>The side-project cemetery</h3>
-            </div>
-          </a>
-          <a href="/blog/">Browse all writing →</a>
+          <h2>Selected writing</h2>
+          <div className="archive-picks">
+            {getSelectedPosts(2).map((post) => <StoryLink key={post.slug} post={post} />)}
+          </div>
+          <a href="/blog/">All writing →</a>
         </section>
         <section id="work" className="work">
-          <h2>AdProphet</h2>
-          <p>
-            If you run ads for a consumer brand, this is where I do my client work. I look at what
-            people bought after clicking an ad and help your team decide what to test next.
-          </p>
-          <a href="https://adprophet.xyz">Visit AdProphet ↗</a>
+          <h2>Currently building</h2>
+          <div className="work-panel">
+            <div>
+              <h3>Ad Prophet</h3>
+              <p className="tagline">Building more intelligent marketing teams.</p>
+              <p>
+                I connect marketing data, build AI-powered intelligence systems and help marketing
+                teams turn information into action.
+              </p>
+              <p>
+                From understanding which ads work to automating cross-channel reporting and
+                recommendations.
+              </p>
+            </div>
+            <a
+              className={`text-link ${track("Ad Prophet click", { source: "Homepage" })}`}
+              href={withCampaign(LINKS.adProphet, "homepage")}
+            >
+              Explore Ad Prophet ↗
+            </a>
+          </div>
         </section>
       </div>
     </>

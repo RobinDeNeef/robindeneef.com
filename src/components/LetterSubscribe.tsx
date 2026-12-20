@@ -1,131 +1,40 @@
 "use client";
 
-import { FormEvent, useRef, useState } from "react";
 import { usePlausible } from "next-plausible";
-import SubstackSubscribe from "@/components/SubstackSubscribe";
 
-const SUBSTACK_FREE_API = "https://robindeneef.substack.com/api/v1/free";
-const ARCHIVE_URL = "https://robindeneef.substack.com/archive";
+import { LINKS } from "@/lib/links";
 
-type State = "idle" | "submitting" | "success" | "fallback";
+const TITLE = "Letters from Robin";
+const DESCRIPTION =
+  "Practical ideas, experiments and lessons from building businesses at the intersection of marketing, data and AI.";
 
+/**
+ * Substack blocks cross-origin signups, so this is a plain GET form: it opens
+ * Substack's subscribe page with the email already filled in. The visitor
+ * confirms there, which means "Signup" counts form submits, not subscribers.
+ *
+ * This is the site's only signup form. It sits in the footer of every page;
+ * link to #letter-email to send someone to it.
+ */
 export default function LetterSubscribe({ className = "" }: { className?: string }) {
-  const [state, setState] = useState<State>("idle");
-  const [email, setEmail] = useState("");
-  const iframeRef = useRef<HTMLIFrameElement>(null);
   const plausible = usePlausible();
-
-  async function tryJsonSignup(address: string): Promise<boolean> {
-    try {
-      const res = await fetch(SUBSTACK_FREE_API, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: address }),
-      });
-      return res.ok;
-    } catch {
-      return false;
-    }
-  }
-
-  function tryFormPostSignup(address: string): Promise<boolean> {
-    return new Promise((resolve) => {
-      const iframe = iframeRef.current;
-      if (!iframe) {
-        resolve(false);
-        return;
-      }
-
-      const form = document.createElement("form");
-      form.method = "POST";
-      form.action = SUBSTACK_FREE_API;
-      form.target = iframe.name;
-      form.style.display = "none";
-
-      const input = document.createElement("input");
-      input.type = "hidden";
-      input.name = "email";
-      input.value = address;
-      form.appendChild(input);
-
-      const onLoad = () => {
-        iframe.removeEventListener("load", onLoad);
-        form.remove();
-        resolve(true);
-      };
-      iframe.addEventListener("load", onLoad);
-      document.body.appendChild(form);
-      form.submit();
-      window.setTimeout(() => {
-        iframe.removeEventListener("load", onLoad);
-        if (form.parentNode) form.remove();
-        resolve(true);
-      }, 4000);
-    });
-  }
-
-  async function onSubmit(e: FormEvent) {
-    e.preventDefault();
-    const trimmed = email.trim();
-    if (!trimmed || state === "submitting") return;
-
-    setState("submitting");
-    const ok =
-      (await tryJsonSignup(trimmed)) || (await tryFormPostSignup(trimmed));
-
-    if (ok) {
-      plausible("Signup");
-      setState("success");
-      return;
-    }
-    setState("fallback");
-  }
-
-  if (state === "success") {
-    return (
-      <section className={`letter-subscribe letter-subscribe--success ${className}`} aria-live="polite">
-        <p className="letter-subscribe__headline">You&apos;re on the list.</p>
-        <p className="letter-subscribe__subline">
-          Check your inbox to confirm — then the next letter lands there.
-        </p>
-        <a href={ARCHIVE_URL}>Read past letters</a>
-      </section>
-    );
-  }
-
-  if (state === "fallback") {
-    return (
-      <section className={`letter-subscribe letter-subscribe--embed ${className}`}>
-        <h2 className="letter-subscribe__headline">Letters from Robin</h2>
-        <p className="letter-subscribe__subline">
-          I write about the ads I&apos;d test next and the small businesses I&apos;m building in
-          Ghent.
-        </p>
-        <SubstackSubscribe />
-        <a href={ARCHIVE_URL}>Read past letters</a>
-      </section>
-    );
-  }
 
   return (
     <section className={`letter-subscribe ${className}`}>
-      <iframe
-        ref={iframeRef}
-        name="substack-signup-hidden"
-        title="Substack signup"
-        className="letter-subscribe__hidden-frame"
-        tabIndex={-1}
-        aria-hidden
-      />
-      <h2 className="letter-subscribe__headline">Letters from Robin</h2>
-      <p className="letter-subscribe__subline">
-        I write about the ads I&apos;d test next and the small businesses I&apos;m building in
-        Ghent.
-      </p>
-      <form className="letter-subscribe__form" onSubmit={onSubmit} noValidate>
+      <h2 className="letter-subscribe__headline">{TITLE}</h2>
+      <p className="letter-subscribe__subline">{DESCRIPTION}</p>
+      <form
+        className="letter-subscribe__form"
+        action={LINKS.substackSubscribe}
+        method="get"
+        target="_blank"
+        rel="noopener"
+        onSubmit={() => plausible("Signup")}
+      >
         <label className="sr-only" htmlFor="letter-email">
           Email address
         </label>
+        <input type="hidden" name="utm_source" value="robindeneef.com" />
         <input
           id="letter-email"
           name="email"
@@ -133,15 +42,12 @@ export default function LetterSubscribe({ className = "" }: { className?: string
           autoComplete="email"
           required
           placeholder="you@example.com"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          disabled={state === "submitting"}
         />
-        <button type="submit" className="cta" disabled={state === "submitting"}>
-          {state === "submitting" ? "Sending…" : "Get the next letter"}
+        <button type="submit" className="cta">
+          Get my next letter
         </button>
       </form>
-      <a href={ARCHIVE_URL}>Read past letters</a>
+      <a href={LINKS.substackArchive}>Previous letters on Substack ↗</a>
     </section>
   );
 }

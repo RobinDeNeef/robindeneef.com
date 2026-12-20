@@ -43,7 +43,7 @@ export default function OpenGraphImage() {
             lineHeight: 1.4,
           }}
         >
-          Letters on ads, products, and building in Ghent.
+          Building technology at the intersection of marketing, data and AI.
         </div>
         <div
           style={{

@@ -11,6 +11,9 @@ images: [""]
 tags: ["logs"]
 categories: ["logs"]
 featuredImage: "/images/makerlog/011-google-io-2022.jpeg"
+type: build-log
+topics: ["Software"]
+series: Makerlog
 ---
 ![Google IO 2022](/images/makerlog/011-google-io-2022.jpeg)
 
@@ -32,7 +35,7 @@ One of the themes I noticed through all the talks was that they are **democratiz
 
 Another big announcement they made was the extension of Google Cloud Run with **Cloud Run Jobs**. Cloud Run is Google Cloud’s Serverless platform. Meaning it’s managed by Google and you only pay for what you use during execution. For now, it was mainly focused on “short” running tasks triggered by requests with a default limit of 5 minutes that could be extended up to 60 minutes. With Cloud Run Jobs it is now possible to run long-running jobs like generating reports on Cloud Run. 
 
-My personal highlight from the Cloud updates was [AlloyDB](https://www.gcpsecured.com/posts/2022-05-what-is-alloydb). AlloyDB is a fully managed PostgreSQL-compatible database service. You could already run PostgreSQL on Google Cloud in their Cloud SQL product. But lately, I am spending a lot of time increasing the performance of geo-spatial queries and it’s becoming a bit of a pain. AlloyDB promises to fix this issue with an AI-optimized columnar engine for an impressive boost to query performance. AlloyDB would also take away some of the maintenance work like increasing disk allocation and vacuuming. 
+My personal highlight from the Cloud updates was [AlloyDB](https://cloud.google.com/alloydb). AlloyDB is a fully managed PostgreSQL-compatible database service. You could already run PostgreSQL on Google Cloud in their Cloud SQL product. But lately, I am spending a lot of time increasing the performance of geo-spatial queries and it’s becoming a bit of a pain. AlloyDB promises to fix this issue with an AI-optimized columnar engine for an impressive boost to query performance. AlloyDB would also take away some of the maintenance work like increasing disk allocation and vacuuming. 
 
 ## Firebase
 

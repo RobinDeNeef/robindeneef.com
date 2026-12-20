@@ -1,72 +1,55 @@
-# A statically generated blog example using Next.js, Markdown, and TypeScript
+# robindeneef.com
 
-This is the existing [blog-starter](https://github.com/vercel/next.js/tree/canary/examples/blog-starter) plus TypeScript.
-
-This example showcases Next.js's [Static Generation](https://nextjs.org/docs/app/building-your-application/routing/layouts-and-templates) feature using Markdown files as the data source.
-
-The blog posts are stored in `/_posts` as Markdown files with front matter support. Adding a new Markdown file in there will create a new blog post.
-
-To create the blog posts we use [`remark`](https://github.com/remarkjs/remark) and [`remark-html`](https://github.com/remarkjs/remark-html) to convert the Markdown files into an HTML string, and then send it down as a prop to the page. The metadata of every post is handled by [`gray-matter`](https://github.com/jonschlinkert/gray-matter) and also sent in props to the page.
-
-## Demo
-
-[https://next-blog-starter.vercel.app/](https://next-blog-starter.vercel.app/)
-
-## Deploy your own
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/vercel/next.js/tree/canary/examples/blog-starter&project-name=blog-starter&repository-name=blog-starter)
-
-### Related examples
-
-- [AgilityCMS](/examples/cms-agilitycms)
-- [Builder.io](/examples/cms-builder-io)
-- [ButterCMS](/examples/cms-buttercms)
-- [Contentful](/examples/cms-contentful)
-- [Cosmic](/examples/cms-cosmic)
-- [DatoCMS](/examples/cms-datocms)
-- [DotCMS](/examples/cms-dotcms)
-- [Drupal](/examples/cms-drupal)
-- [Enterspeed](/examples/cms-enterspeed)
-- [Ghost](/examples/cms-ghost)
-- [GraphCMS](/examples/cms-graphcms)
-- [Kontent.ai](/examples/cms-kontent-ai)
-- [MakeSwift](/examples/cms-makeswift)
-- [Payload](/examples/cms-payload)
-- [Plasmic](/examples/cms-plasmic)
-- [Prepr](/examples/cms-prepr)
-- [Prismic](/examples/cms-prismic)
-- [Sanity](/examples/cms-sanity)
-- [Sitecore XM Cloud](/examples/cms-sitecore-xmcloud)
-- [Sitefinity](/examples/cms-sitefinity)
-- [Storyblok](/examples/cms-storyblok)
-- [TakeShape](/examples/cms-takeshape)
-- [Tina](/examples/cms-tina)
-- [Umbraco](/examples/cms-umbraco)
-- [Umbraco heartcore](/examples/cms-umbraco-heartcore)
-- [Webiny](/examples/cms-webiny)
-- [WordPress](/examples/cms-wordpress)
-- [Blog Starter](/examples/blog-starter)
-
-## How to use
-
-Execute [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app) with [npm](https://docs.npmjs.com/cli/init), [Yarn](https://yarnpkg.com/lang/en/docs/cli/create/), or [pnpm](https://pnpm.io) to bootstrap the example:
+Robin De Neef's personal site: writing first, with a quiet route to Ad Prophet and working together.
+Next.js static export, hosted on Cloudflare Pages. Every branch gets its own preview.
 
 ```bash
-npx create-next-app --example blog-starter blog-starter-app
+pnpm dev                    # local site
+SHOW_DRAFTS=1 pnpm dev      # including drafts
+pnpm build                  # static site in out/
 ```
 
-```bash
-yarn create next-app --example blog-starter blog-starter-app
+## Publish an article
+
+Add `_posts/my-slug.mdx`. The file name becomes the URL (`/blog/my-slug/`), so don't rename it later.
+
+```yaml
+---
+title: "Your GA4 export has no sessions table"
+date: "2026-12-10T09:00:00+01:00"
+excerpt: "One or two sentences, up to about 155 characters."  # cards, Google, RSS
+type: guide
+topics: ["Data engineering", "Marketing intelligence"]
+draft: true                  # remove or set to false to publish
+
+# Optional
+lastmod: "2027-01-15"        # shows "Updated" when it's later than date
+featured: 1                  # homepage: lowest numbers first, two are shown
+featuredImage: "/images/..."
+series: Makerlog
+related: ["012-SEOopsy"]     # otherwise picked by shared topics
+cta: adprophet               # or discuss, subscribe, or your own:
+# cta: { text: "...", label: "...", href: "https://..." }
+---
 ```
 
-```bash
-pnpm create next-app --example blog-starter blog-starter-app
-```
+- **Types:** `essay`, `guide`, `research`, `field-note`, `build-log`, `case-study`, `tool`
+- **Topics and reusable CTAs:** listed in `src/lib/content.ts`. Add new ones there.
+- The build stops with a clear message if a type, topic, CTA or related post doesn't exist.
 
-Your blog should be up and running on [http://localhost:3000](http://localhost:3000)! If it doesn't work, post on [GitHub discussions](https://github.com/vercel/next.js/discussions).
+## Where things live
 
-Deploy it to the cloud with [Vercel](https://vercel.com/new?utm_source=github&utm_medium=readme&utm_campaign=next-example) ([Documentation](https://nextjs.org/docs/deployment)).
+| What | Where |
+|---|---|
+| Pages | `src/app/` |
+| Styles | `src/app/letter.css` |
+| External links, campaign tags, click tracking | `src/lib/links.ts` |
+| Person and Article structured data | `src/lib/structured-data.ts` |
+| Newsletter form (the only one) | `src/components/LetterSubscribe.tsx` |
+| Cloudflare headers | `public/_headers` |
 
-# Notes
+## Analytics
 
-`blog-starter` uses [Tailwind CSS](https://tailwindcss.com) [(v3.0)](https://tailwindcss.com/blog/tailwindcss-v3).
+Plausible, without cookies. These events need a matching custom-event goal in Plausible:
+`Signup` (form sent, not a confirmed subscriber), `Ad Prophet click`, `Enquiry click`, `Article CTA`.
+Links to Ad Prophet and Sobrino Studios carry `utm_source=robindeneef.com`.
