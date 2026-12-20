@@ -14,10 +14,10 @@ const person = {
   url: `${SITE_URL}/about/`,
   image: `${SITE_URL}/images/profile.png`,
   description: SITE_DESCRIPTION,
-  jobTitle: "Entrepreneur",
+  jobTitle: "Founder of Sobrino Studios, AI operator for marketing teams",
   address: { "@type": "PostalAddress", addressLocality: "Ghent", addressCountry: "BE" },
   worksFor: { "@type": "Organization", name: "Sobrino Studios", url: LINKS.sobrino },
-  knowsAbout: ["Marketing intelligence", "Applied AI", "Data engineering", "Analytics", "Entrepreneurship"],
+  knowsAbout: ["AI for marketing", "Creative analytics", "E-commerce marketing", "Marketing intelligence", "Applied AI", "Data engineering", "Analytics", "Entrepreneurship"],
   sameAs: [LINKS.linkedin, LINKS.x, LINKS.github, LINKS.substack],
 };
 
