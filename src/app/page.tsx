@@ -25,8 +25,9 @@ export default function Home() {
             decisions with their data, hand off repetitive work and get real use out of AI.
           </p>
           <p>
-            Right now I’m building <a className="brand-mark" href="#work">Ad Prophet</a>, to help
-            brands get more revenue from their ad spend.
+            Right now I’m building <a className="brand-mark" href="#work">Ad Prophet</a>, the tool I
+            wanted back when I had to decide which ads to scale: it shows you which ads make money,
+            and why.
           </p>
           <p>
             Here I share ideas, experiments and lessons from where marketing, technology and
